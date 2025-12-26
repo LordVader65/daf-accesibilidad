@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAF - Decoración Arreglos Florales</title>
+  <link rel="stylesheet" href="public/css/body.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="public/css/accesibility.css"/>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo-area">
+        <a class="logo-link" href="index.html" aria-label="Ir al inicio de Decoraciones DAF">
+            <img src="public/images/logo.jpeg" alt="Logo de Decoraciones DAF" />
+        </a>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegacion principal">
+      <a href="index.html">Home</a>
+      <a href="products.html">Productos</a>
+      <a href="contact.html">Contáctanos</a>
+      <a href="carrito.html" class="cart-btn">🛒</a>
+    </nav>
+  </header>
+
+  <section id="nosotros" class="container mx-auto px-6 py-12 grid md:grid-cols-2 gap-8">
+    <article>
+      <h2 class="text-2xl font-bold mb-4 text-[#d26e4b]">NOSOTROS</h2>
+      <p class="mb-4 text-justify">
+        En <strong>DAF - Decoraciones de Arreglos Florales</strong> celebramos la belleza natural de las flores con arreglos únicos diseñados en Ecuador.
+        Nuestro emprendimiento familiar nació con la idea de compartir emociones a través de cada flor, creando experiencias memorables
+        para toda ocasión: desde detalles románticos hasta eventos empresariales o sociales.
+      </p>
+      <p class="mb-6 text-justify">
+        Trabajamos con flores frescas ecuatorianas y materiales de alta calidad para garantizar diseños duraderos y elegantes.
+        En DAF creemos que cada arreglo cuenta una historia, y queremos ser parte de la tuya.
+      </p>
+      <div class="flex gap-4">
+        <a href="contact.html" class="bg-[#f4b183] text-white px-4 py-2 rounded shadow hover:bg-[#e89c67]">Contáctanos</a>
+      </div>
+    </article>
+    <div class="flex justify-center flex-col md:justify-end items-center gap-6">
+      <img src="public/images/index/arreglofloral_nosotros.png" alt="Arreglo floral" class="rounded-lg shadow-md w-80 h-auto object-cover">
+      <a href="#productos" class="bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600">
+          Ver Productos Destacados
+      </a>
+    </div>
+  </section>
+
+  <!-- Sección Productos -->
+  <section id="productos" class="bg-white py-12">
+    <div class="container mx-auto text-center">
+      <h4 class="mb-8 text-[#d26e4b]">Algunos de nuestros arreglos florales</h4>
+      <h2 class="text-2xl font-bold mb-8 text-[#d26e4b]">NUESTROS PRODUCTOS DESTACADOS</h2>
+
+      <div class="flex justify-center items-center gap-4">
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Producto 1 -->
+          <article class="border rounded-lg shadow-md p-4 flex flex-col items-center">
+            <h3 class="font-semibold mb-2">Arreglos simples</h3>
+            <img src="public/images/details/arreglos_simples.jpeg" alt="Arreglos simples" class="w-48 h-48 object-cover mb-3 rounded">
+            <p class="text-sm mb-3">Diseños frescos y delicados, ideales para regalar o decorar espacios con un toque natural y armonioso.</p>
+            <a href="details.html" class="bg-[#f4b183] text-white px-4 py-2 rounded hover:bg-[#e89c67]">Ver Más</a>
+          </article>
+          <!-- Producto 2 -->
+          <article class="border rounded-lg shadow-md p-4 flex flex-col items-center">
+            <h3 class="font-semibold mb-2">Corona de flores</h3>
+            <img src="public/images/details/corona_flores.jpg" alt="Corona Flores" class="w-48 h-48 object-cover mb-3 rounded">
+            <p class="text-sm mb-3">Corona artesanal elaborada con flores naturales, símbolo de amor y respeto para homenajes o celebraciones solemnes.</p>
+            <a href="details.html" class="bg-[#f4b183] text-white px-4 py-2 rounded hover:bg-[#e89c67]">Ver Más</a>
+          </article>
+          <!-- Producto 3 -->
+          <article class="border rounded-lg shadow-md p-4 flex flex-col items-center">
+            <h3 class="font-semibold mb-2">Pedestales florales</h3>
+            <img src="public/images/details/pedestal_flores.jpg" alt="Pedestal de flores" class="w-48 h-48 object-cover mb-3 rounded">
+            <p class="text-sm mb-3">Un elegante pedestal decorativo con flores frescas, perfecto para eventos, recepciones y ceremonias especiales.</p>
+            <a href="details.html" class="bg-[#f4b183] text-white px-4 py-2 rounded hover:bg-[#e89c67]">Ver Más</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <a href="products.html" class="bg-[#f4b183] text-white px-6 py-2 rounded shadow hover:bg-[#b85c3f]">
+          Ver todos los productos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accesibilidad -->
+  <section class="accesibility-menu">
+    <a class="ic-hi-con">
+      <img src="public/images/accesibility/high-contrast-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-inc">
+      <img src="public/images/accesibility/size-increase-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-dec">
+      <img src="public/images/accesibility/size-decrease-icon.svg" alt=""/>
+    </a>
+  </section>
+  <!-- Footer -->
+<footer id="contacto">
+    <div class="footer-container">
+        <div class="brand-section">
+            <img src="public/images/logo.jpeg" alt="DAF Logo" class="logo">
+
+            <div class="social-icons">
+                <img src="public/images/footer/facebook.png" alt="Facebook">
+                <img src="public/images/footer/messenger.png" alt="Instagram">
+                <img src="public/images/footer/whatsapp.png" alt="WhatsApp">
+            </div>
+        </div>
+        <div class="contact-section">
+            <h4>📞 Contactos</h4>
+            <p>+593 000000000</p>
+            <p>+593 000000000</p>
+            <p>dafdecoraciones@gmail.com</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="public/js/start.js"></script>
+    <script src="public/js/accesibility.js"></script>
+</footer>
+</body>
+</html>

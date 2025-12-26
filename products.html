@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="public/js/views/ProductView.js" defer></script>
+    <script src="public/js/models/ProductModel.js" defer></script>
+    <script src="public/js/controllers/ProductController.js" defer></script>
+    <script src="public/js/products.js" defer></script>
+    <link rel="stylesheet" href="public/css/body.css"/>
+    <link rel="stylesheet" href="public/css/accesibility.css"/>
+    <title>Decoraciones DAF - Productos</title>
+
+    <!-- Estilos -->
+    <style>
+        /* Contenedor principal */
+        #products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            justify-items: center;
+            align-items: start;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body class="page-products font-sans">
+<!-- Encabezado -->
+<header>
+  <div class="logo-area">
+    <img src="public/images/logo.jpeg" alt="DAF Logo">
+    <h1>Decoraciones de Arreglos Florales</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Productos</a>
+    <a href="contact.html">Contáctanos</a>
+    <a href="carrito.html" class="cart-btn">🛒</a>
+  </nav>
+</header>
+
+<!-- Título Principal -->
+<section class="products-hero" aria-labelledby="productos-title">
+    <h1 id="productos-title" class="text-3xl font-bold">Nuestros Productos</h1>
+    <p class="opacity-80">Explora todo lo que tenemos para ti</p>
+</section>
+
+
+<!-- Filtros -->
+<section class="max-w-6xl mx-auto px-4 mt-8">
+    <div class="hc rounded-2xl p-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <!-- Campo de búsqueda general -->
+        <div class="col-span-2">
+            <label class="text-sm font-semibold text-orange-900">Buscar</label>
+            <input id="q" type="text" class="mt-1 w-full rounded-xl border px-3 py-2 focus:ring-2 focus:ring-orange-400" />
+        </div>
+
+        <!-- Precio mínimo -->
+        <div>
+            <label class="text-sm font-semibold text-orange-900">Precio min.</label>
+            <input id="pmin" type="number" min="0" class="mt-1 w-full rounded-xl border px-3 py-2 focus:ring-2 focus:ring-orange-400" />
+        </div>
+
+        <!-- Precio máximo -->
+        <div>
+            <label class="text-sm font-semibold text-orange-900">Precio max.</label>
+            <input id="pmax" type="number" min="0" class="mt-1 w-full rounded-xl border px-3 py-2 focus:ring-2 focus:ring-orange-400" />
+        </div>
+    </div>
+</section>
+
+<!-- Mensaje de Carga -->
+<div id="loading" class="max-w-6xl mx-auto px-4 my-16">
+    <div class="hc rounded-2xl p-8 shadow text-center animate-pulse">
+    <div class="text-5xl mb-2">⏳</div>
+        <p class="text-lg font-semibold">Cargando...</p>
+        <p class="text-sm opacity-80">Preparando productos...</p>
+    </div>
+</div>
+
+<!-- Contenedor de Productos -->
+<section id="products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 my-10">
+    <!-- Las tarjetas se generan dinámicamente con JavaScript -->
+</section>
+
+<!-- Accesibilidad -->
+<section class="accesibility-menu">
+    <a class="ic-hi-con">
+        <img src="public/images/accesibility/high-contrast-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-inc">
+        <img src="public/images/accesibility/size-increase-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-dec">
+        <img src="public/images/accesibility/size-decrease-icon.svg" alt=""/>
+    </a>
+</section>
+
+
+<footer id="contacto">
+    <div class="footer-container">
+
+        <div class="brand-section">
+            <img src="public/images/logo.jpeg" alt="DAF Logo" class="logo">
+
+            <div class="social-icons">
+                <img src="public/images/footer/facebook.png" alt="Facebook">
+                <img src="public/images/footer/messenger.png" alt="Instagram">
+                <img src="public/images/footer/whatsapp.png" alt="WhatsApp">
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h4>📞 Contactos</h4>
+            <p>+593 000000000</p>
+            <p>+593 000000000</p>
+            <p>dafdecoraciones@gmail.com</p>
+        </div>
+
+    </div>
+    <script src="public/js/accesibility.js"></script>
+</footer>

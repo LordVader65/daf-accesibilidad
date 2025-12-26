@@ -1,0 +1,525 @@
+/*ACCESIBILITY.CSS (WCAG 2.2 AA)*/
+
+/*Escalado de texto WCAG 1.4.4*/
+:root {
+    --text-size: 1em; /*lo modifica accesibility.js*/
+}
+
+/*Tailwind usa rem -> el tamaño base debe ir en html*/
+html {
+    font-size: var(--text-size);
+}
+
+/*Foco visible WCAG 2.4.7*/
+:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+}
+
+/*Skip link WCAG 2.4.1*/
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 10px 12px;
+    background: #000;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform 120ms ease;
+    z-index: 10000;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+body.high-contrast :focus-visible {
+    outline: 3px solid rgba(42, 160, 203, 0.85);
+    outline-offset: 3px;
+}
+
+/*Menú accesibilidad (botones) WCAG 2.1.1 y 2.4.7*/
+.accesibility-menu {
+    position: fixed;
+    top: 50%;
+    left: 12px;                 /* ahora sí visible */
+    transform: translateY(-50%);/* centrado vertical */
+    background-color: #000;
+    width: 64px;                /* compacto tipo barra */
+    height: auto;               /* que no “empuje” hacia abajo */
+    padding: 10px;
+    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Mantiene interacción, pero con foco visible también */
+.accesibility-menu a {
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.accesibility-menu a:hover {
+    cursor: pointer;
+    background-color: #333;
+    transform: scale(1.05);
+    transition: transform 120ms ease;
+}
+
+.accesibility-menu a:focus-visible {
+    outline: 3px solid #ff0;
+    outline-offset: 3px;
+}
+
+/*En pantallas pequeñas, mejor abajo para no tapar contenido*/
+@media (max-width: 640px) {
+    .accesibility-menu {
+        top: auto;
+        bottom: 16px;
+        left: 16px;
+        transform: none;
+        flex-direction: row;
+        width: auto;
+        border-radius: 999px;
+    }
+}
+
+
+/*MODO ALTO CONTRASTE*/
+/*Fondo y texto global WCAG 1.4.3 minimo*/
+body.high-contrast {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Header + Footer en alto contraste*/
+body.high-contrast header,
+body.high-contrast footer {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+body.high-contrast header .logo-area h1,
+body.high-contrast header nav,
+body.high-contrast header nav a,
+body.high-contrast footer,
+body.high-contrast footer * {
+    color: #000 !important;
+}
+
+/* Botón carrito visible */
+body.high-contrast header nav a.cart-btn {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/* Enlaces visibles */
+body.high-contrast a {
+    color: rgba(49, 172, 219, 0.85);
+    text-decoration: underline;
+}
+
+/*Tarjetas/blocs reutilizables details.html*/
+body.high-contrast .hc-card {
+    background: #fff !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+}
+
+body.high-contrast .hc-card .hc-title {
+    color: #000 !important;
+}
+
+body.high-contrast .hc-btn {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+}
+
+/*PRODUCTS PAGE*/
+
+/*HERO franja negra con texto blanco (normal)*/
+body.page-products .products-hero {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 48px 16px;
+}
+
+/*Filtros: caja blanca (normal)*/
+body.page-products .hc {
+    background: #fff;
+    color: #111;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* Labels oscuros (normal) */
+body.page-products .hc label {
+    color: #111 !important;
+}
+
+/* Inputs blancos con texto oscuro (normal) */
+body.page-products .hc input {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: rgba(0,0,0,0.35) !important;
+}
+
+/*Tarjetas de producto (normal)*/
+body.page-products .product-card {
+    background: #f4b183;
+    color: #111;
+    border-radius: 16px;
+    border: 2px solid rgba(0,0,0,0.25);
+}
+
+/* Textos dentro de la tarjeta (normal) */
+body.page-products .product-card h2,
+body.page-products .product-card p,
+body.page-products .product-card span {
+    color: #111 !important;
+}
+
+/* Botón Solicitar (normal) */
+body.page-products .product-card .hc-btn {
+    background: #111;
+    color: #fff;
+    border: 2px solid #111;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+body.page-products .product-card .hc-btn:hover {
+    background: #000;
+}
+
+/* Mensaje de carga usando .hc (normal) */
+body.page-products #loading .hc {
+    background: #fff;
+    color: #111;
+}
+
+/*PRODUCTS PAGE*/
+
+/* Hero en alto contraste: se mantiene negro (OK) */
+body.page-products.high-contrast .products-hero {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/*Caja filtros en alto contraste*/
+body.page-products.high-contrast .hc {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
+
+body.page-products.high-contrast .hc label,
+body.page-products.high-contrast .hc input {
+    color: #000 !important;
+}
+
+body.page-products.high-contrast .hc input {
+    border-color: #000 !important;
+}
+
+/*Tarjetas en alto contraste: blancas*/
+body.page-products.high-contrast .product-card {
+    background: #fff !important;
+    color: #000 !important;
+    border: 2px solid #fff !important;
+}
+
+body.page-products.high-contrast .product-card h2,
+body.page-products.high-contrast .product-card p,
+body.page-products.high-contrast .product-card span {
+    color: #000 !important;
+}
+
+/*Botón Solicitar en alto contraste*/
+body.page-products.high-contrast .product-card .hc-btn {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+}
+
+/*PRODUCTS*/
+
+.page-products .no-results{
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* Tarjeta */
+.page-products .product-card{
+    background: #f2b38b;
+    border: 2px solid rgba(0,0,0,.25);
+    border-radius: 18px;
+
+    width: 100%;
+    max-width: 250px;
+
+    min-height: 360px;
+    height: auto;
+
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Contenedor imagen */
+.page-products .product-img{
+    width: 100%;
+    height: 160px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-products .product-img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cuerpo */
+.page-products .product-body{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+/* Título*/
+.page-products .product-title{
+    font-weight: 800;
+    font-size: 1.25em;
+    line-height: 1.15;
+    margin: 0;
+
+    /* si es muy largo */
+    overflow-wrap: anywhere;
+}
+
+/* Descripción: recorta sin salirse */
+.page-products .product-desc{
+    font-size: 0.95em;
+    line-height: 1.25;
+    margin: 0;
+
+    /* clamp multi-línea (evita desbordes) */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;       /* sube a 5 si quieres */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/*Footer*/
+.page-products .product-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap; /* si el texto crece, que no reviente */
+}
+
+.page-products .product-price{
+    font-weight: 800;
+    font-size: 1.05em;
+}
+
+/*Botón solicitar: se adapta al texto*/
+.page-products .product-btn{
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/*El botón siempre quede “abajo” aunque crezca el texto */
+.page-products .product-card{
+    justify-content: flex-start;
+}
+
+/*INDEX (index.html) - Ajustes de alto contraste*/
+
+body.high-contrast #productos,
+.high-contrast #productos {
+    background: #ffffff !important; /* fondo blanco */
+    color: #000000 !important;      /* texto negro */
+}
+
+/* Títulos y textos dentro de #productos */
+body.high-contrast #productos h2,
+body.high-contrast #productos h3,
+body.high-contrast #productos h4,
+body.high-contrast #productos p,
+body.high-contrast #productos a,
+.high-contrast #productos h2,
+.high-contrast #productos h3,
+.high-contrast #productos h4,
+.high-contrast #productos p,
+.high-contrast #productos a {
+    color: #000000 !important;
+}
+
+/* Contenedores/tarjetas (los <article> de productos destacados) */
+body.high-contrast #productos article,
+.high-contrast #productos article {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* Texto interno de la tarjeta en blanco */
+body.high-contrast #productos article h3,
+body.high-contrast #productos article p,
+.high-contrast #productos article h3,
+.high-contrast #productos article p {
+    color: #ffffff !important;
+}
+
+/* Botones dentro de tarjetas: blancos con texto negro */
+body.high-contrast #productos article a,
+.high-contrast #productos article a {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    text-decoration: none;
+}
+
+/* Hover accesible (mantiene contraste) */
+body.high-contrast #productos article a:hover,
+.high-contrast #productos article a:hover {
+    background: #f2f2f2 !important;
+    color: #000000 !important;
+}
+
+/* Botón "Ver todos los productos" (abajo de la sección) */
+body.high-contrast #productos > .container a[href="products.html"],
+.high-contrast #productos > .container a[href="products.html"] {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* Foco visible dentro de #productos en alto contraste */
+body.high-contrast #prod
+
+    /*INDEX*/
+
+    /* Título "NOSOTROS" en blanco */
+body.high-contrast #nosotros h2,
+.high-contrast #nosotros h2 {
+    color: #ffffff !important;
+}
+
+/* Texto del bloque (por seguridad, mantener blanco) */
+body.high-contrast #nosotros p,
+.high-contrast #nosotros p {
+    color: #ffffff !important;
+}
+
+/*Botones dentro de NOSOTROS:
+   fondo blanco + texto negro*/
+body.high-contrast #nosotros a,
+.high-contrast #nosotros a {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    text-decoration: none;
+}
+
+/* Hover accesible */
+body.high-contrast #nosotros a:hover,
+.high-contrast #nosotros a:hover {
+    background: #f2f2f2 !important;
+    color: #000000 !important;
+}
+
+/*Foco visible (WCAG 2.4.7)*/
+body.high-contrast #nosotros a:focus-visible,
+.high-contrast #nosotros a:focus-visible {
+    outline: 3px solid #ffd400 !important;
+    outline-offset: 3px !important;
+}
+
+
+/*CONTACT PAGE (contact.html)*/
+
+/* Título "Contáctanos" en negro */
+#formContacto h1 {
+    color: #000000;
+}
+
+/* Botón Enviar: negro con texto blanco */
+#formContacto button[type="submit"] {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #000000;
+}
+
+/*Hover normal*/
+#formContacto button[type="submit"]:hover {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+/*Foco visible (WCAG 2.4.7)*/
+#formContacto button[type="submit"]:focus-visible {
+    outline: 3px solid #ffd400;
+    outline-offset: 3px;
+}
+
+/*MODO ALTO CONTRASTE*/
+
+body.high-contrast #formContacto h1 {
+    color: #000000 !important;
+}
+
+body.high-contrast #formContacto button[type="submit"] {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+
+/*DETAILS PAGE (Tailwind colors) - Alto contraste*/
+
+/*Forzar blanco en el título y subtítulo*/
+body.high-contrast #titulo-detalles,
+body.high-contrast #subtitulo-detalles {
+    color: #fff !important;
+}
+
+/*Por si en otras partes aparece el mismo color Tailwind*/
+body.high-contrast .text-orange-800 {
+    color: #fff !important;
+}
+
+/*Clase con "/" debe escaparse en CSS*/
+body.high-contrast .text-orange-900\/70 {
+    color: #fff !important;
+}
+
+/*Dentro de tarjetas blancas, los naranjas deben ser negros para buen contraste*/
+body.high-contrast .hc-card .text-orange-900 {
+    color: #000 !important;
+}

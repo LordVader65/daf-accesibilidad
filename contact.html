@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="public/css/accesibility.css"/>
+    <title>DAF - Contáctanos</title>
+
+    <!-- Tailwind + jQuery -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="public/css/body.css"/>
+</head>
+
+<body class="bg-[#fff7f2] text-gray-900 font-sans">
+
+<!-- Header -->
+<header>
+    <div class="logo-area">
+        <img src="public/images/logo.jpeg" alt="DAF Logo">
+        <h1>Decoraciones de Arreglos Florales</h1>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Productos</a>
+        <a href="contact.html">Contáctanos</a>
+        <a href="carrito.html" class="cart-btn">🛒</a>
+    </nav>
+</header>
+
+<!-- Contenido principal -->
+<main class="flex justify-center items-center py-10 px-4">
+    <form id="formContacto" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg w-full max-w-2xl">
+        <h1 class="text-3xl font-extrabold text-center text-[#d26e4b] mb-6">Contáctanos 🌷</h1>
+
+        <input id="nombre" type="text" placeholder="Tu nombre completo" required
+               class="w-full border border-gray-300 rounded-lg p-3 mb-4 focus:ring-[#f4b183] focus:ring-2">
+
+        <input id="email" type="email" placeholder="Correo electrónico" required
+               class="w-full border border-gray-300 rounded-lg p-3 mb-4 focus:ring-[#f4b183] focus:ring-2">
+
+        <select id="motivo" required
+                class="w-full border border-gray-300 rounded-lg p-3 mb-4 bg-white focus:ring-[#f4b183] focus:ring-2">
+            <option selected disabled value="">Motivo de la consulta</option>
+            <option>Consulta sobre productos</option>
+            <option>Personalización de arreglos</option>
+            <option>Evento especial</option>
+            <option>Estado de un pedido</option>
+        </select>
+
+        <textarea id="mensaje" rows="4" placeholder="Cuéntanos tu mensaje..." required
+                  class="w-full border border-gray-300 rounded-lg p-3 mb-6 focus:ring-[#f4b183] focus:ring-2"></textarea>
+
+        <button type="submit"
+                class="w-full bg-[#f4b183] text-white font-bold py-3 rounded-lg hover:bg-[#e89c67] transition">
+            Enviar
+        </button>
+    </form>
+</main>
+
+<!-- Modal cargando -->
+<div id="modalCargando" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+    <div class="bg-white py-4 px-6 rounded shadow text-center">
+        <p class="font-semibold text-[#d26e4b]">Cargando...</p>
+    </div>
+</div>
+
+<!-- Popup éxito -->
+<div id="popupExito"
+     class="fixed top-5 right-5 bg-green-600 text-white py-3 px-5 rounded shadow hidden z-50">
+    ✅ Mensaje enviado correctamente
+</div>
+
+<!-- Popup error -->
+<div id="popupError"
+     class="fixed top-5 right-5 bg-red-600 text-white py-3 px-5 rounded shadow hidden z-50">
+    ❌ Complete todos los campos correctamente
+</div>
+
+<!-- JS -->
+<script src="public/js/contacto.js"></script>
+
+<!-- Accesibilidad -->
+<section class="accesibility-menu">
+    <a class="ic-hi-con">
+        <img src="public/images/accesibility/high-contrast-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-inc">
+        <img src="public/images/accesibility/size-increase-icon.svg" alt=""/>
+    </a>
+    <a class="ic-si-dec">
+        <img src="public/images/accesibility/size-decrease-icon.svg" alt=""/>
+    </a>
+</section>
+
+<!-- Footer -->
+<footer id="contacto">
+    <div class="footer-container">
+
+        <div class="brand-section">
+            <img src="public/images/logo.jpeg" alt="DAF Logo" class="logo">
+
+            <div class="social-icons">
+                <img src="public/images/footer/facebook.png" alt="Facebook">
+                <img src="public/images/footer/messenger.png" alt="Instagram">
+                <img src="public/images/footer/whatsapp.png" alt="WhatsApp">
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h4>📞 Contactos</h4>
+            <p>+593 000000000</p>
+            <p>+593 000000000</p>
+            <p>dafdecoraciones@gmail.com</p>
+        </div>
+
+    </div>
+    <script src="public/js/accesibility.js"></script>
+</footer>
+
+</body>
+</html>
